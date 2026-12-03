@@ -2,7 +2,7 @@
 
 ## Автоматты тест
 
-`dotnet test Campus.slnx -c Release` нәтижесі: **24 passed, 0 failed**.
+`dotnet test Campus.slnx -c Release` нәтижесі: **24 passed, 0 failed**. GitHub Actions run `47064050439` те жасыл аяқталды.
 
 `dotnet publish src/Campus.Web -c Release -o publish` сәтті аяқталды. Published assembly бөлек жергілікті процестен іске қосылып, `GET /` → HTTP 200 (3042 bytes), `GET /Students` → HTTP 200 (4377 bytes) қайтарды.
 
