@@ -1,0 +1,17 @@
+@model Campus.Web.ViewModels.StudentForm
+@{var action = ViewContext.RouteData.Values["action"]?.ToString(); ViewData["Title"] = action=="Create" ? "Студент қосу" : "Студентті өңдеу";}
+<section class="directory narrow"><a asp-action="Index">← Студенттер тізімі</a><h1>@ViewData["Title"]</h1>
+<form method="post" asp-action="@action" asp-route-id="@ViewContext.RouteData.Values["id"]" enctype="multipart/form-data">
+<input asp-for="Revision" type="hidden"/><div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="field"><label asp-for="FirstName"></label><input class="form-control" asp-for="FirstName" /><span class="text-danger" asp-validation-for="FirstName"></span></div>
+<div class="field"><label asp-for="LastName"></label><input class="form-control" asp-for="LastName" /><span class="text-danger" asp-validation-for="LastName"></span></div>
+<div class="field"><label asp-for="Specialty"></label><input class="form-control" asp-for="Specialty" /><span class="text-danger" asp-validation-for="Specialty"></span></div>
+<div class="field"><label asp-for="Avatar"></label><input class="form-control" asp-for="Avatar" type="file" accept="image/jpeg,image/png"/><span class="text-danger" asp-validation-for="Avatar"></span></div>
+<p>JPEG немесе PNG · ең көбі 2 МиБ</p><img id="preview" class="portrait" hidden alt="Таңдалған сурет"/><button class="btn btn-dark">Сақтау</button></form></section>
+@section Scripts { <partial name="_ValidationScriptsPartial"/><script src="~/js/avatar-validation.js"></script><script>
+document.querySelector('#Avatar').addEventListener('change', e => {
+ const img=document.querySelector('#preview'); if(img.src) URL.revokeObjectURL(img.src);
+ const file=e.target.files[0]; img.hidden=true;
+ if(file && file.size<=2097152 && ['image/jpeg','image/png'].includes(file.type)){img.src=URL.createObjectURL(file);img.hidden=false;}
+});
+</script> }

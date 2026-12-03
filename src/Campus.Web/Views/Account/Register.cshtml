@@ -1,0 +1,17 @@
+@model Campus.Web.ViewModels.RegisterViewModel
+@{ ViewData["Title"] = "Тіркелу"; }
+<section class="auth-layout">
+  <aside class="auth-aside"><span class="eyebrow">QADAM · IDENTITY</span><h1>Өз оқу кеңістігіңізді ашыңыз.</h1><p>Тіркелгеннен кейін сізге Student рөлі автоматты түрде тағайындалады.</p><div class="security-note"><b>Қауіпсіздік әдепкіден басталады</b><span>Құпиясөзді ASP.NET Core Identity хэш түрінде сақтайды. Рөл формадан берілмейді.</span></div></aside>
+  <form asp-action="Register" method="post" class="auth-card">
+    <h2>Аккаунт құру</h2><p class="muted">Профиль мәліметтерін енгізіңіз.</p>
+    @if (!ViewData.ModelState.IsValid) { <div asp-validation-summary="All" class="validation-summary" role="alert"></div> }
+    <div class="field"><label asp-for="FirstName"></label><input asp-for="FirstName" autocomplete="given-name" placeholder="Атыңыз" /><span asp-validation-for="FirstName" class="field-error"></span></div>
+    <div class="field"><label asp-for="LastName"></label><input asp-for="LastName" autocomplete="family-name" placeholder="Тегіңіз" /><span asp-validation-for="LastName" class="field-error"></span></div>
+    <div class="field"><label asp-for="Email"></label><input asp-for="Email" autocomplete="email" placeholder="name@example.com" /><span asp-validation-for="Email" class="field-error"></span></div>
+    <div class="field"><label asp-for="Password"></label><input asp-for="Password" autocomplete="new-password" placeholder="Кемінде 8 таңба, бас әріп пен сан" /><span asp-validation-for="Password" class="field-error"></span></div>
+    <div class="field"><label asp-for="ConfirmPassword"></label><input asp-for="ConfirmPassword" autocomplete="new-password" placeholder="Құпиясөзді қайталаңыз" /><span asp-validation-for="ConfirmPassword" class="field-error"></span></div>
+    <button class="button primary full" type="submit">Тіркелу <span aria-hidden="true">→</span></button>
+    <p class="auth-foot">Аккаунтыңыз бар ма? <a asp-action="Login">Кіру</a></p>
+  </form>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

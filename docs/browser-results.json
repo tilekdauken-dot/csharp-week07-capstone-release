@@ -1,0 +1,15 @@
+{
+  "week": "07",
+  "status": "passed_manual_browser_evidence",
+  "browser": "Codex in-app browser",
+  "baseUrl": "http://127.0.0.1:5186",
+  "automatedPlaywright": "not_run: playwright package was unavailable in the workspace",
+  "checks": [
+    {"id":"B01","route":"/Students","result":"PASS","evidence":"01-students.png","detail":"15 seeded students; first page shows 5 rows."},
+    {"id":"B02","route":"/Students?searchString=Информатика&pageNumber=2","result":"PASS","evidence":"02-pagination.png","detail":"Search is retained and page 2 links preserve searchString."},
+    {"id":"B03","route":"/Students?searchString=ЖоқМамандық","result":"PASS","evidence":"03-empty-state.png","detail":"Zero-count and no-results message are visible."},
+    {"id":"B04","route":"/Students/Create","result":"PASS","evidence":"04-create-form.png","detail":"Admin form is multipart and states the 2 MiB image limit."},
+    {"id":"B05","route":"/Students/Create POST invalid file","result":"PASS","evidence":"05-validation-error.png","detail":"Validation error is shown and the form is returned without a partial save."},
+    {"id":"B06","route":"/Students/Details/1","result":"PASS","evidence":"06-details.png","detail":"Student details render with default avatar and admin actions."}
+  ]
+}

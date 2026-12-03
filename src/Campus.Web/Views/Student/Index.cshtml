@@ -1,0 +1,4 @@
+@model Campus.Web.Models.ApplicationUser
+@{ ViewData["Title"] = "Student кабинеті"; }
+<section class="page-heading"><span class="eyebrow">STUDENT · ЖЕКЕ КАБИНЕТ</span><h1>Сәлем, @Model.FirstName!</h1><p>Бұл бет Student және Admin рөлдеріне ашық; авторизация серверде тексеріледі.</p></section>
+<article class="dashboard-card student-panel"><div class="card-icon">S</div><h2>Оқу профилі</h2><dl><div><dt>Аты-жөні</dt><dd>@Model.FirstName @Model.LastName</dd></div><div><dt>Аккаунт email</dt><dd>@Model.Email</dd></div><div><dt>Рөл</dt><dd><span class="role-tag student-tag">Student</span></dd></div></dl><p class="muted">Студенттер тізімін жою басқаруы бұл бетте берілмейді.</p><a asp-controller="Home" asp-action="Dashboard">Кабинетке қайту →</a></article>

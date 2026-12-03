@@ -1,0 +1,3 @@
+@model Student
+@if (Model.ProfileImagePath != null) { <img class="portrait" src="@Url.Action("Avatar", "Students", new { id = Model.Id, v = Model.Revision })" alt="@Model.FirstName профилінің суреті" /> }
+else { <span class="initials" aria-label="Әдепкі аватар">@Model.FirstName.FirstOrDefault()@Model.LastName.FirstOrDefault()</span> }

@@ -1,0 +1,5 @@
+@model Student
+@{ViewData["Title"]="Студент профилі";}
+<section class="directory narrow"><a asp-action="Index">← Студенттер тізімі</a>
+<div class="profile"><partial name="_Avatar" model="Model" /><h1>@Model.FirstName @Model.LastName</h1><dl><dt>Мамандығы</dt><dd>@Model.Specialty</dd></dl></div>
+@if(User.IsInRole("Admin")) { <a class="btn btn-dark" asp-action="Edit" asp-route-id="@Model.Id">Өңдеу</a> <a class="btn btn-outline-danger" asp-action="Delete" asp-route-id="@Model.Id">Жою</a> }</section>

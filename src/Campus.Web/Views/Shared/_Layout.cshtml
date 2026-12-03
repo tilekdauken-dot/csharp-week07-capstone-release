@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f7fb" />
+  <title>@ViewData["Title"] · Qadam Campus</title>
+  <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/directory.css" asp-append-version="true" /></head>
+<body>
+<header class="site-header"><nav class="nav-wrap" aria-label="Негізгі навигация"><a class="brand" asp-controller="Home" asp-action="Index"><span class="brand-mark">q</span>qadam<span class="brand-dot">.</span></a><div class="nav-links"><a asp-controller="Home" asp-action="Index">Басты бет</a><a asp-controller="Students" asp-action="Index">Студенттер</a>@if (User.Identity?.IsAuthenticated == true) { <a asp-controller="Home" asp-action="Dashboard">Кабинет</a><a asp-controller="Student" asp-action="Index">Student</a>@if (User.IsInRole("Admin")) { <a asp-controller="Admin" asp-action="Students">Admin</a> }<form asp-controller="Account" asp-action="Logout" method="post" class="logout-form"><button class="nav-button" type="submit">Шығу</button></form> } else { <a asp-controller="Account" asp-action="Login">Кіру</a><a class="nav-cta" asp-controller="Account" asp-action="Register">Тіркелу <span aria-hidden="true">↗</span></a> }</div></nav></header>
+<main class="page-wrap" role="main">@RenderBody()</main>
+<footer class="site-footer"><div class="footer-inner"><span>Qadam · C# оқу зертханасы</span><span>ASP.NET Core Identity · 06 апта</span></div></footer>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

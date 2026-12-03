@@ -1,0 +1,4 @@
+@model Campus.Web.ViewModels.DashboardViewModel
+@{ ViewData["Title"] = "Жеке кабинет"; }
+<section class="page-heading"><span class="eyebrow">ЖЕКЕ КАБИНЕТ</span><h1>Қош келдіңіз, @Model.DisplayName!</h1><p>Аутентификация сәтті өтті. Тіркелгіңізге берілген рөлдер төменде көрсетілген.</p></section>
+<div class="dashboard-grid"><article class="dashboard-card"><div class="card-icon">✓</div><h2>Сіз жүйеге кірдіңіз</h2><p>Бұл аймаққа тек аутентификациядан өткен пайдаланушы кіре алады.</p><a asp-controller="Student" asp-action="Index">Student бетін ашу →</a></article><article class="dashboard-card"><div class="card-icon role-icon">◇</div><h2>Сіздің рөл(дер)іңіз</h2><div class="role-pills">@foreach (var role in Model.Roles) { <span class="role-tag @(role == "Admin" ? "admin-tag" : "student-tag")">@role</span> }</div>@if (Model.Roles.Contains("Admin")) { <a asp-controller="Admin" asp-action="Students">Student тізімін басқару →</a> }</article></div>

@@ -1,0 +1,17 @@
+@model Campus.Web.ViewModels.LoginViewModel
+@{ ViewData["Title"] = "Жүйеге кіру"; }
+<section class="auth-layout login-layout">
+  <aside class="auth-aside"><span class="eyebrow">ҚАЙТА ҚОШ КЕЛДІҢІЗ</span><h1>Оқу жолыңызды жалғастырыңыз.</h1><p>Identity жүйесі аккаунтты растап, рөліңізге сай беттерді ашады.</p><div class="role-pills"><span>Student · жеке кабинет</span><span>Admin · студенттерді басқару</span></div></aside>
+  <form asp-action="Login" method="post" class="auth-card">
+    <h2>Жүйеге кіру</h2><p class="muted">Email мен құпиясөзді енгізіңіз.</p>
+    @if (ViewData["Registered"] is true) { <div class="notice success" role="status">Тіркелу сәтті аяқталды. Енді жүйеге кіріңіз.</div> }
+    @if (!ViewData.ModelState.IsValid) { <div asp-validation-summary="All" class="validation-summary" role="alert"></div> }
+    <input asp-for="ReturnUrl" type="hidden" />
+    <div class="field"><label asp-for="Email"></label><input asp-for="Email" autocomplete="username" placeholder="name@example.com" /><span asp-validation-for="Email" class="field-error"></span></div>
+    <div class="field"><label asp-for="Password"></label><input asp-for="Password" autocomplete="current-password" placeholder="Құпиясөз" /><span asp-validation-for="Password" class="field-error"></span></div>
+    <label class="check-row"><input asp-for="RememberMe" /> <span asp-validation-for="RememberMe"></span> <span>Мені есте сақтау</span></label>
+    <button class="button primary full" type="submit">Кіру <span aria-hidden="true">→</span></button>
+    <p class="auth-foot">Аккаунт жоқ па? <a asp-action="Register">Тіркелу</a></p>
+  </form>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

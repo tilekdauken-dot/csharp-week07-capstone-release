@@ -1,0 +1,3 @@
+@model Student
+@{ViewData["Title"]="Жоюды растау";}
+<section class="directory narrow"><h1>Студентті жою</h1><p><strong>@Model.FirstName @Model.LastName</strong> жазбасын жоясыз ба?</p><form method="post" asp-action="Delete" asp-route-id="@Model.Id"><input type="hidden" name="revision" value="@Model.Revision"/><button class="btn btn-danger">Жою</button> <a asp-action="Details" asp-route-id="@Model.Id">Бас тарту</a></form></section>
